@@ -1,1 +1,1 @@
--# ©2025 Kaedyn Eastall. All Rights Reserved.
+©2025 Kaedyn Eastall. All Rights Reserved.
