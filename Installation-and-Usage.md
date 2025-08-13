@@ -1,4 +1,4 @@
-Absolutely! Here’s your **fully updated, Vercel-friendly, full setup guide** with all corrections and clarifications. I’ve removed references to `.env` or `config.js` and clearly show that Vercel environment variables are used.
+Ah! Got it — the correct order is to first **create and import the Vercel project**, then **add the environment variables**. Here’s the corrected markdown reflecting that sequence:
 
 ---
 
@@ -52,7 +52,7 @@ Welcome! This guide walks you through installing, deploying, and using your food
 ## Step 2: Get Your JSONBin API Key
 
 1. Go to your [[JSONBin dashboard](https://jsonbin.io/dashboard)](https://jsonbin.io/dashboard).
-   ![JSONBin Dashboard](https://github.com/user-attachments/assets/ba02f8ac-19e8-4352-b826-60b78891aed3)
+   ![JSONBin Dashboard](https://github.com/user-attachments/assets/3d8d7394-3e7d-4d56-b8fa-6ce0e4c9aa65)
 
 2. Click **Profile → API Keys**.
 
@@ -61,13 +61,15 @@ Welcome! This guide walks you through installing, deploying, and using your food
 
 ---
 
-## Step 3: Link Your Bin to Your Project (Vercel Environment Variables)
+## Step 3: Deploy on [[Vercel](https://vercel.com/)](https://vercel.com/)
 
-1. Fork the repository with the food order system.
+1. Go to [[Vercel](https://vercel.com/)](https://vercel.com) and log in.
+   ![Vercel Dashboard](https://github.com/user-attachments/assets/b7c9d172-9e9c-4763-b8d4-1921ace318af)
 
-2. Go to **Vercel Dashboard → Your Project → Settings → Environment Variables**.
+2. Click **New Project → Import Git Repository** and select your fork.
+   ![Import Project](https://github.com/user-attachments/assets/98b40910-827d-4a1b-90cc-67161b53fe23)
 
-3. Add the following environment variables:
+3. After the project is created, go to **Settings → Environment Variables**. Add the following:
 
 ```
 JSONBIN_KEY=your_secret_key_here
@@ -77,7 +79,9 @@ BIN_ID=your_bin_id_here
 * Replace `your_secret_key_here` with your JSONBin **X-Master-Key**
 * Replace `your_bin_id_here` with the ID of the bin you created
 
-**Important:** The project does **not** use a local `.env` or `config.js`. All credentials come directly from [Vercel](https://vercel.com/) environment variables.
+**Important:** The project does **not** use a local `.env` or `config.js`. All credentials come directly from Vercel environment variables.
+
+4. Deploy the project. Vercel provides a live URL.
 
 ---
 
@@ -96,39 +100,22 @@ This installs all required packages.
 
 ---
 
-## Step 5: Deploy on [[Vercel](https://vercel.com/)](https://vercel.com/)
-
-1. Go to [Vercel](https://vercel.com) and log in.
-   ![Vercel Dashboard](images/vercel_dashboard.png)
-
-2. Click **New Project → Import Git Repository** and select your fork.
-   ![Import Project](images/vercel_import.png)
-
-3. Make sure your environment variables (`JSONBIN_KEY` and `BIN_ID`) are added in **Settings → Environment Variables**.
-   ![Environment Variables](images/vercel_env.png)
-
-4. Deploy the project. Vercel provides a live URL.
-   ![Deployment Complete](images/vercel_deploy.png)
-
----
-
-## Step 6: Test Your App
+## Step 5: Test Your App
 
 1. Open your deployed URL in a browser.
-   ![Open App](images/open_app.png)
+   ![Open App](<img width="1919" height="927" alt="image" src="https://github.com/user-attachments/assets/b94cc7aa-8c1e-45bf-a7be-a01fd3899dd3" />)
 
 2. Check if `kitchenOpen` is `true` in JSONBin — this allows orders to be placed.
 
 3. Place a test order via the app.
 
 4. Confirm your `orders` array in JSONBin updates.
-   ![Orders Updated](images/orders_updated.png)
 
 **Tip:** Toggle `"kitchenOpen"` to `false` to close the kitchen automatically. The app will hide the order menu when the kitchen is closed.
 
 ---
 
-## Step 7: Features
+## Step 6: Features
 
 * **Kitchen Status**: Orders menu shows only when `"kitchenOpen"` is `true`.
 * **Order Creation**: Automatically assigns sequential IDs.
@@ -138,7 +125,7 @@ This installs all required packages.
 
 ---
 
-## Step 8: Troubleshooting
+## Step 7: Troubleshooting
 
 * **Orders not updating:** Check `JSONBIN_KEY` and `BIN_ID` in Vercel environment variables.
 * **Deployment issues:** Ensure Node.js and dependencies are correct.
@@ -152,7 +139,7 @@ This installs all required packages.
 
 ---
 
-## Optional Enhancements
+## Step 8: Optional Enhancements
 
 * Add notifications for new orders using email or Discord webhooks.
 * Add authentication for kitchen staff to mark orders as completed.
